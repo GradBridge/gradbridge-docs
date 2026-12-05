@@ -1,0 +1,44 @@
+classDiagram
+direction TB
+class User { <<abstract>> }
+class Student["Student (may be TeamLeader)"]
+class Doctor
+class Admin
+class CompanyRepresentative
+class Company
+class Project
+class Team
+class Membership
+class SupervisionRequest
+class DefenseResult
+class Task
+class WeeklyReport
+class Question
+class ContactRequest
+class Challenge
+class Proposal
+class AppEvent
+
+User <|-- Student
+User <|-- Doctor
+User <|-- CompanyRepresentative
+User <|-- Admin
+
+Student "1" --> "0..*" Membership
+Team "1" *-- "1..5" Membership
+Team "1" -- "1" Project : works on
+Doctor "1" --> "0..*" Project : supervises
+Project "1" --> "0..*" SupervisionRequest
+Project "1" *-- "0..1" DefenseResult
+Team "1" *-- "0..*" Task
+Team "1" *-- "0..*" WeeklyReport
+Team "1" *-- "0..*" Question
+
+CompanyRepresentative "1..*" --> "1" Company : represents
+Company "1" --> "0..*" ContactRequest
+ContactRequest "0..*" --> "1" Project : about
+Company "1" --> "0..*" Challenge : posts
+Challenge "1" *-- "0..*" Proposal
+Team "1" --> "0..*" Proposal : submits
+Admin ..> AppEvent : manages
+AppEvent "1" --> "0..*" Project : presents

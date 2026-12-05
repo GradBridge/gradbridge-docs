@@ -1,0 +1,78 @@
+classDiagram
+direction TB
+class Company {
+  +String id
+  +String name
+  +String status
+  +isVerified() boolean
+}
+class ContactRequest {
+  +String id
+  +String message
+  +String status
+  +DateTime createdAt
+  +DateTime studentRespondedAt
+  +DateTime decidedAt
+  +studentAccept() void
+  +studentDecline() void
+  +adminApprove() void
+  +adminDecline() void
+}
+class SavedProject {
+  +String companyId
+  +String projectId
+}
+class Challenge {
+  +String id
+  +String title
+  +String description
+  +DateTime deadline
+  +String status
+  +String reason
+  +DateTime createdAt
+  +approve() void
+  +reject(reason) void
+  +close() void
+}
+class Proposal {
+  +String id
+  +String teamName
+  +String text
+  +String projectId
+  +DateTime createdAt
+}
+class AppEvent {
+  +String id
+  +String type
+  +String title
+  +DateTime date
+  +String location
+  +boolean openToCompanies
+  +boolean active
+  +addProject(projectId) void
+}
+class JobFairSlot {
+  +String id
+  +String time
+  +reserve(companyId) void
+  +release() void
+}
+class EventProject {
+  +String qrToken
+  +boolean attended
+  +int position
+  +markAttendance(attended) void
+}
+class Project
+class Team
+Company "1" --> "0..*" ContactRequest : sends
+ContactRequest "0..*" --> "1" Project : about
+Company "1" --> "0..*" SavedProject : saves
+SavedProject "0..*" --> "1" Project
+Company "1" --> "0..*" Challenge : posts
+Challenge "1" *-- "0..*" Proposal
+Team "1" --> "0..*" Proposal : submits
+AppEvent "1" *-- "0..*" JobFairSlot
+JobFairSlot "0..*" --> "0..1" Company : reserved by
+AppEvent "1" *-- "0..*" EventProject
+EventProject "0..*" --> "1" Project : presents

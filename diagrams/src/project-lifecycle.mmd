@@ -1,0 +1,12 @@
+stateDiagram-v2
+    [*] --> in_progress : create project
+    in_progress --> submitted : final submission (leader)
+    submitted --> defended : record defense (doctor or admin)
+    defended --> pending_approval : publish request (leader)
+    pending_approval --> published : approve (doctor)
+    pending_approval --> rejected : reject with reason (doctor)
+    rejected --> pending_approval : resubmit via wizard (leader)
+    defended --> withdrawn : withdraw
+    pending_approval --> withdrawn : withdraw
+    published --> withdrawn : withdraw
+    rejected --> withdrawn : withdraw

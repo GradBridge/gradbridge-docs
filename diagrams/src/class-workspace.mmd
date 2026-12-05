@@ -1,0 +1,76 @@
+classDiagram
+direction TB
+class Team {
+  +String id
+  +String name
+}
+class Task {
+  +String id
+  +String phase
+  +String title
+  +String description
+  +DateTime startDate
+  +DateTime dueDate
+  +String status
+  +boolean isLate
+  +String assigneeId
+  +String completionNote
+  +DateTime completedAt
+  +DateTime createdAt
+  +assign(studentId) void
+  +markDone(note) void
+}
+class WeeklyReport {
+  +String id
+  +String authorId
+  +DateTime weekOf
+  +Json completed
+  +String next
+  +String blockers
+  +DateTime sentAt
+  +boolean readByDoctor
+  +markRead() void
+}
+class ChatMessage {
+  +String id
+  +String authorId
+  +String authorName
+  +String body
+  +DateTime sentAt
+}
+class Question {
+  +String id
+  +String authorId
+  +String authorName
+  +String title
+  +String body
+  +String status
+  +DateTime createdAt
+}
+class Answer {
+  +String id
+  +String authorId
+  +String authorName
+  +String body
+  +DateTime at
+}
+class ParticipationRow {
+  +String studentId
+  +String name
+  +int percent
+  +int tasksDone
+  +int explainedSubmissions
+  +int messages
+}
+class Student
+class Doctor
+Team "1" *-- "0..*" Task
+Team "1" *-- "0..*" WeeklyReport
+Team "1" *-- "0..*" ChatMessage
+Team "1" *-- "0..*" Question
+Question "1" *-- "0..*" Answer
+Task "0..*" --> "0..1" Student : assigned to
+WeeklyReport "0..*" --> "1" Student : written by
+Doctor "1" --> "0..*" WeeklyReport : reads
+Doctor "1" --> "0..*" Answer : writes
+Team ..> ParticipationRow : computes
