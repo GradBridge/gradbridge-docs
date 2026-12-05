@@ -2,7 +2,6 @@
 
 Documentation for **GradBridge**, a platform that connects graduation projects with industry: students build projects under a doctor's supervision, publish them after the defense, and verified companies discover them, show interest, and post challenges.
 
-> Some files still use the earlier working name **GradShark** (for example `gradshark-api`). It is the same project.
 
 ## Contents
 
