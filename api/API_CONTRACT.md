@@ -1,4 +1,4 @@
-# GradShark API Contract
+# GradBridge API Contract
 
 Hand-off document for the NestJS backend. **Source of truth: the TypeScript in `src/types/` and `src/services/api/`** (every function there is one endpoint below). Generated from the code at the end of Phase 1.1; when the frontend changes a type or endpoint, this file must change in the same commit.
 
