@@ -1,0 +1,133 @@
+classDiagram
+direction TB
+class User {
+  <<abstract>>
+  +String id
+  +String name
+  +String email
+  +String status
+  +String department
+  +Json preferences
+  +DateTime createdAt
+  +requestOtp() void
+  +verifyOtp(code) Session
+  +register(input) void
+  +logout() void
+  +getProfile() Profile
+  +updateProfile(patch) Profile
+  +updatePreferences(patch) Preferences
+  +listNotifications() Notification[]
+}
+class Student {
+  +createProject(input) Project
+  +joinTeam(code) void
+  +leaveTeam() void
+  +updateTask(taskId, patch) Task
+  +sendChat(body) ChatMessage
+  +askQuestion(input) Question
+}
+class TeamLeader {
+  +decideJoinRequest(membershipId, accept) void
+  +removeMember(membershipId) void
+  +makeLeader(membershipId) void
+  +renewJoinCode() JoinCode
+  +setJoinCodeDisabled(disabled) void
+  +createTask(input) Task
+  +deleteTask(taskId) void
+  +sendWeeklyReport(input) WeeklyReport
+  +submitFinal(input) Project
+  +submitWizard(input) Project
+  +setPrivacy(privacy) Project
+  +withdrawProject() Project
+  +requestSupervisor(doctorId) SupervisionRequest
+  +respondContactRequest(id, accept) ContactRequest
+  +submitProposal(challengeId, input) Proposal
+}
+class Doctor {
+  +decideSupervision(requestId, accept, reason) SupervisionRequest
+  +listTeamSummaries() TeamSummary[]
+  +markReportRead(reportId) void
+  +saveMeeting(teamId, input) Meeting
+  +answerQuestion(questionId, body) Question
+  +recordDefense(projectId, input) DefenseResult
+  +decideReview(projectId, decision, reason) Project
+  +markAttendance(eventId, projectId, attended) void
+}
+class CompanyRepresentative {
+  +submitVerification(input) Company
+  +searchProjects(query) Page~PublicProject~
+  +toggleSavedProject(projectId) boolean
+  +createContactRequest(projectId, message) ContactRequest
+  +createChallenge(input) Challenge
+  +listProposals(challengeId) Proposal[]
+  +reserveSlot(eventId, slotId) AppEvent
+  +releaseSlot(eventId, slotId) AppEvent
+  +getQrPreview(token) QrPreview
+}
+class Admin {
+  +listUsers(query) UserRow[]
+  +setUserStatus(id, status) UserRow
+  +inviteDoctor(input) UserRow
+  +decideCompany(id, verify, reason) CompanyRow
+  +decideContactRequest(id, approve) ContactRequest
+  +reviewChallenge(id, approve, reason) Challenge
+  +createEvent(input) AppEvent
+  +addProjectToEvent(eventId, projectId) AppEvent
+  +adminWithdrawProject(id) Project
+  +listAudit() AuditEntry[]
+  +getStats() StatsSummary
+}
+class Company {
+  +String id
+  +String name
+  +String domain
+  +String workEmail
+  +String registrationNumber
+  +String website
+  +String status
+  +String about
+  +DateTime verifiedAt
+  +isVerified() boolean
+}
+class Session {
+  +String tokenHash
+  +DateTime expiresAt
+  +DateTime createdAt
+  +isExpired() boolean
+}
+class OtpChallenge {
+  +String email
+  +String codeHash
+  +DateTime expiresAt
+  +DateTime lastSentAt
+  +int failedAttempts
+  +DateTime lockedUntil
+  +isLocked() boolean
+}
+class Notification {
+  +String id
+  +String type
+  +String title
+  +String body
+  +String link
+  +boolean read
+  +DateTime createdAt
+}
+class AuditEntry {
+  +String id
+  +String actorId
+  +String actorName
+  +String action
+  +String target
+  +DateTime at
+}
+User <|-- Student
+User <|-- Doctor
+User <|-- CompanyRepresentative
+User <|-- Admin
+Student <|-- TeamLeader
+User "1" --> "0..*" Session : opens
+User "1" --> "0..*" Notification : receives
+User ..> OtpChallenge : verifies with
+CompanyRepresentative "1..*" --> "1" Company : represents
+Admin "1" --> "0..*" AuditEntry : performs

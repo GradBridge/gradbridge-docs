@@ -1,0 +1,95 @@
+classDiagram
+direction TB
+class Project {
+  +String id
+  +String name
+  +String field
+  +String readiness
+  +String status
+  +String privacy
+  +String department
+  +String description
+  +String problem
+  +String solution
+  +Json results
+  +Json technologies
+  +Json evidence
+  +String academicYear
+  +DateTime createdAt
+  +DateTime finalSubmittedAt
+  +String finalSummary
+  +DateTime defendedAt
+  +DateTime publishedAt
+  +Json review
+  +submitFinal() void
+  +recordDefense() void
+  +requestPublish() void
+  +approve() void
+  +reject(reason) void
+  +withdraw() void
+  +isVisibleTo(user) boolean
+}
+class Team {
+  +String id
+  +String name
+  +String joinCode
+  +DateTime joinCodeExpiresAt
+  +boolean joinCodeDisabled
+  +int maxSize
+  +DateTime startDate
+  +DateTime endDate
+  +isFull() boolean
+  +renewJoinCode() void
+  +disableJoinCode() void
+}
+class Membership {
+  +String id
+  +String state
+  +boolean isLeader
+  +DateTime joinedAt
+  +accept() void
+  +reject() void
+  +remove() void
+}
+class SupervisionRequest {
+  +String id
+  +String status
+  +String reason
+  +DateTime createdAt
+  +accept() void
+  +decline(reason) void
+}
+class Meeting {
+  +String id
+  +int day
+  +String time
+  +String location
+  +boolean repeatWeekly
+  +String reminder
+}
+class WizardDraft {
+  +int step
+  +DateTime savedAt
+  +Json data
+}
+class DefenseResult {
+  +String id
+  +DateTime date
+  +String result
+  +String notes
+  +String recordedById
+}
+class Student
+class TeamLeader
+class Doctor
+Student <|-- TeamLeader
+Student "1" --> "0..*" Membership
+Team "1" *-- "1..5" Membership : members
+Team "1" -- "1" Project : works on
+Doctor "1" --> "0..*" Project : supervises
+Project "1" --> "0..*" SupervisionRequest
+Doctor "1" --> "0..*" SupervisionRequest : decides
+Team "1" -- "0..1" Meeting
+Doctor "1" --> "0..*" Meeting : schedules
+Project "1" *-- "0..1" WizardDraft
+Project "1" *-- "0..1" DefenseResult
